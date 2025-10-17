@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គម្រោងបញ្ជីតារាងប្រចាំឆ្នាំ 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* CSS សម្រាប់រចនាបថមូលដ្ឋាន */
+        body {
+            background-color: #ADD8E6; 
+            font-family: 'Khmer OS', Arial, sans-serif;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .page-title {
+            color: #004d66; 
+            margin-bottom: 25px; 
+            font-size: 32px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+        
+        /* Container មេសម្រាប់គ្រប់ផ្ទាំង */
+        #main-container {
+            max-width: 700px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ផ្ទាំងទាំងអស់ត្រូវមានរចនាបថស្រដៀងគ្នា */
+        .content-view {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 15px; 
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            justify-content: center;
+            position: relative; 
+        }
+
+        /* ប៊ូតុងរូបមនុស្ស */
+        #profile-button {
+            position: absolute; 
+            top: 10px;          
+            left: 10px;         
+            background: none;
+            border: none;
+            color: #004d66; 
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s;
+            z-index: 10; 
+        }
+        
+        #profile-button:hover { color: #0077B6; }
+
+
+        /* 2. ផ្ទាំងលក្ខខណ្ឌ */
+        #condition-view { display: flex; flex-direction: column; align-items: center; gap: 15px; max-width: 450px; }
+        .input-group { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+        .input-group label { font-weight: bold; color: #004d66; font-size: 16px; }
+        .input-group input[type="text"], .input-group textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; font-family: 'Khmer OS', Arial, sans-serif; resize: none; }
+        .editable-input { border-color: #0077B6 !important; }
+        #market-count-container { display: flex; align-items: center; width: 100%; }
+        #input-market-count { width: 50px; text-align: center; margin-right: 5px; }
+        #enter-button { 
+            padding: 12px 30px; 
+            background-color: #0077B6; 
+            color: white; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: background-color 0.3s; 
+            margin-top: 10px; 
+        }
+        #enter-button:hover { background-color: #0096C7; }
+        .error-message { color: #dc3545; font-weight: bold; display: none; text-align: center; }
+
+        /* 3. ផ្ទាំងខែ */
+        #month-view { display: none; } 
+        .month-button { padding: 15px; width: 120px; height: 80px; color: white; background-color: #0077B6; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .month-button:hover { background-color: #0096C7; }
+
+        /* 4. ផ្ទាំងជ្រើសរើសពណ៌ (Selection View) */
+        #selection-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .warning-text {
+            color: #dc3545; 
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 0 20px 0;
+            text-align: center;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+
+        #selection-view-buttons { 
+            display: flex; 
+            width: 100%; 
+            justify-content: space-between; 
+            max-width: 400px; 
+            margin-top: 20px; 
+        }
+        
+        #green-choice-button, #red-choice-button { 
+            padding: 15px 30px; 
+            color: white; 
+            font-size: 20px; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: opacity 0.2s; 
+            width: 45%; 
+        }
+        .red-choice { background-color: #dc3545; }
+        .green-choice { background-color: #28a745; }
+        
+        .disabled-button {
+            opacity: 0.5;
+            cursor: default !important;
+        }
+
+        /* 5. ផ្ទាំងថ្ងៃ (Day View) */
+        #day-view { display: none; flex-direction: column; align-items: center; }
+        .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; }
+        .day-button { 
+            background-color: #48a9a6; 
+            color: white; 
+            border: 2px solid transparent; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold; 
+            aspect-ratio: 1 / 1; 
+            padding: 10px 5px; 
+            position: relative; 
+        }
+
+        /* ពណ៌ស្ថានភាពដែលបានកែលម្អឲ្យដិត */
+        .day-button.status-green { 
+            background-color: #008000; /* ពណ៌បៃតងដិត */
+            color: white; 
+            font-weight: 900; 
+        }
+        .day-button.status-red { 
+            background-color: #B00020; /* ពណ៌ក្រហមដិត */ 
+            color: white; 
+            font-weight: 900; 
+        }
+        
+        /* រក្សាពណ៌ Today ដើមវិញពេលមិនទាន់ចុច */
+        .day-button.today { 
+            background-color: #008080; 
+            color: white; 
+            border: 3px solid #00ff00; 
+            animation: glowing-border 2s infinite alternate; 
+            cursor: pointer; 
+        }
+
+        /* ធានាថាពណ៌ស្ថានភាពត្រូវតែលេចឡើងលើពណ៌ Today (ដដែល) */
+        .day-button.today.status-green { 
+            background-color: #008000 !important; 
+            border-color: #00ff00; 
+        }
+        .day-button.today.status-red { 
+            background-color: #B00020 !important; 
+            border-color: #00ff00; 
+        }
+        
+        /* ថ្ងៃអតីតកាល */
+        .day-button.past-day { 
+            background-color: #e9ecef; 
+            color: #6c757d; 
+            cursor: default !important; 
+            border: 2px solid #6c757d; 
+            opacity: 0.7; 
+        }
+        
+        /* កែសម្រួល: ធានាថាពណ៌ស្ថានភាពត្រូវតែលេចឡើងលើពណ៌ past-day */
+        .day-button.past-day.status-green,
+        .day-button.past-day.status-red {
+            opacity: 1; /* ឲ្យពណ៌ដែលបានចុចរួចច្បាស់តែម្តង */
+            border-color: transparent; /* លុប border ប្រផេះ */
+            color: white; /* ធានាអក្សរពណ៌ស */
+        }
+        
+        /* ប៊ូតុងចុចរួចហើយ disable មិនឲ្យចុចបានម្តងទៀត */
+        .day-button.disabled-button {
+            opacity: 1 !important; /* បើចុចរួចហើយ គឺត្រូវច្បាស់ (តែអសកម្ម) */
+            cursor: default !important;
+        }
+
+        .back-button-style { margin-top: 20px; padding: 10px 20px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+
+        @keyframes glowing-border { 0% { box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; border-color: #38b000; } 50% { box-shadow: 0 0 15px #00ff00, 0 0 25px #00ff00; border-color: #00ff00; } 100% { box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; border-color: #38b000; } }
+    </style>
+</head>
+<body>
+
+    <h1 class="page-title">គម្រោងបញ្ជីតារាងប្រចាំឆ្នាំ 2025</h1>
+    
+    <div id="main-container">
+
+        <div id="condition-view" class="content-view">
+            <h2 id="condition-title">សូមបំពេញលក្ខខណ្ឌមុនចូលប្រើប្រាស់</h2>
+            <div class="input-group">
+                <label for="input-name">ឈ្មោះ</label>
+                <input type="text" id="input-name" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក..." class="editable-input"> 
+            </div>
+
+            <div class="input-group">
+                <label for="input-note">ចំណាំ</label>
+                <div id="note-display" style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; background-color: #f8f9fa;">
+                    <span id="note-text-1">ក្នុង 1ថ្ងៃ យក </span>
+                    <input type="text" id="input-daily-usd" value="10" size="3" class="editable-input" style="display:inline-block; width: 40px; text-align:center; padding: 5px;" inputmode="numeric" pattern="\d*">
+                    <span id="note-text-2">$ រយះពេល 1 ខែ ទទួលបាន </span>
+                    <input type="text" id="input-monthly-usd" value="300" size="4" class="editable-input" style="display:inline-block; width: 50px; text-align:center; padding: 5px;" inputmode="numeric" pattern="\d*">
+                    <span id="note-text-3">$។</span>
+                    <br>
+                    <span id="note-text-4">ចូលក្នុង 1 ថ្ងៃ ចំនួន </span>
+                    <input type="text" id="input-daily-dangs" value="3" size="1" class="editable-input" style="display:inline-block; width: 30px; text-align:center; padding: 5px;" inputmode="numeric" pattern="\d*">
+                    <span id="note-text-5"> ដង់ (ក្នុង1 ដង់ ត្រូវកាត់ </span>
+                    <input type="text" id="input-cut-usd" value="3" size="1" class="editable-input" style="display:inline-block; width: 30px; text-align:center; padding: 5px;" inputmode="numeric" pattern="\d*">
+                    <span id="note-text-6"> ឬ </span>
+                     <input type="text" id="input-cut-usd-alt" value="4" size="1" class="editable-input" style="display:inline-block; width: 30px; text-align:center; padding: 5px;" inputmode="numeric" pattern="\d*">
+                    <span id="note-text-7">$ )</span>
+                </div>
+            </div>
+            
+             <div class="input-group">
+                <label for="input-market-count">ចំនួនចូលទីផ្សារ (Xគុណ)</label>
+                <div id="market-count-container">
+                    <input type="text" id="input-market-count" value="9" class="editable-input" size="2" inputmode="numeric" pattern="\d*">
+                    <span style="font-size: 18px; font-weight: bold; color: #004d66;">X</span>
+                </div>
+            </div>
+            
+            <p class="error-message" id="error-message">សូមបញ្ចូលឈ្មោះដើម្បីបន្ត!</p>
+
+            <button id="enter-button" onclick="checkConditions()">ចូល</button>
+        </div>
+
+
+        <div id="month-view" class="content-view">
+            <button id="profile-button" onclick="showConditions()">
+                <i class="fas fa-user-circle"></i> 
+            </button>
+            
+            <button class="month-button" onclick="showDays(31, 'មករា', 0)">1<span class="month-name">មករា</span></button>
+            <button class="month-button" onclick="showDays(28, 'កុម្ភៈ', 1)">2<span class="month-name">កុម្ភៈ</span></button>
+            <button class="month-button" onclick="showDays(31, 'មីនា', 2)">3<span class="month-name">មីនា</span></button>
+            <button class="month-button" onclick="showDays(30, 'មេសា', 3)">4<span class="month-name">មេសា</span></button>
+            <button class="month-button" onclick="showDays(31, 'ឧសភា', 4)">5<span class="month-name">ឧសភា</span></button>
+            <button class="month-button" onclick="showDays(30, 'មិថុនា', 5)">6<span class="month-name">មិថុនា</span></button>
+            <button class="month-button" onclick="showDays(31, 'កក្កដា', 6)">7<span class="month-name">កក្កដា</span></button>
+            <button class="month-button" onclick="showDays(31, 'សីហា', 7)">8<span class="month-name">សីហា</span></button>
+            <button class="month-button" onclick="showDays(30, 'កញ្ញា', 8)">9<span class="month-name">កញ្ញា</span></button>
+            <button class="month-button" onclick="showDays(31, 'តុលា', 9)">10<span class="month-name">តុលា</span></button>
+            <button class="month-button" onclick="showDays(30, 'វិច្ឆិកា', 10)">11<span class="month-name">វិច្ឆិកា</span></button>
+            <button class="month-button" onclick="showDays(31, 'ធ្នូ', 11)">12<span class="month-name">ធ្នូ</span></button>
+        </div>
+
+        <div id="day-view" class="content-view">
+            <h2 id="day-title"></h2>
+            <div class="day-grid" id="day-grid"></div>
+            <button class="back-button-style" onclick="showMonths()">ត្រលប់ទៅខែវិញ</button>
+        </div>
+        
+        <div id="selection-view" class="content-view">
+            <h2 id="selection-title">ចំណាំ:</h2> 
+
+            <p class="warning-text">
+                សូមចុចជ្រើសរើសដោយប្រុងប្រយាត្ន័ ពិនិត្យអោយបានច្បាស់លាស់ 
+                <br>
+                ចំពោះការចុចប៊ូតុងទាំងពីនេះគឺ (បានតែមួយដង់) ប៉ុណ្ណោះ!
+            </p>
+
+            <div id="selection-view-buttons">
+                <button id="green-choice-button" class="color-choice-button green-choice" onclick="selectStatus('green')">ថ្ងៃនេះជោគជ័យ</button>
+                <button id="red-choice-button" class="color-choice-button red-choice" onclick="selectStatus('red')">ថ្ងៃនេះមិនជោគជ័យ</button>
+            </div>
+            <button class="back-button-style" onclick="showDays(currentNumDays, currentMonthName, currentMonthIndex)">ត្រលប់ទៅថ្ងៃវិញ</button>
+        </div>
+    </div> 
+
+    <script>
+        let currentNumDays, currentMonthName, currentMonthIndex;
+        let hasEntered = false; 
+
+        const TODAY = new Date(); 
+        // ប្រើឆ្នាំបច្ចុប្បន្ន (សន្មតថាឆ្នាំ 2025 គឺជារឿងពិតសម្រាប់កម្មវិធីនេះ)
+        const CURRENT_YEAR = TODAY.getFullYear(); 
+        const CURRENT_MONTH_INDEX = TODAY.getMonth(); 
+        const CURRENT_DAY = TODAY.getDate(); 
+        const IS_CURRENT_YEAR = TODAY.getFullYear() === CURRENT_YEAR; 
+
+        const conditionView = document.getElementById('condition-view');
+        const conditionTitle = document.getElementById('condition-title'); 
+        const enterButton = document.getElementById('enter-button'); 
+        const monthView = document.getElementById('month-view');
+        const dayView = document.getElementById('day-view');
+        const selectionView = document.getElementById('selection-view');
+        const dayGrid = document.getElementById('day-grid');
+        const dayTitle = document.getElementById('day-title');
+        const selectionTitle = document.getElementById('selection-title');
+        const errorMessage = document.getElementById('error-message');
+        
+        const greenButton = document.getElementById('green-choice-button');
+        const redButton = document.getElementById('red-choice-button');
+
+
+        /* ----------- មុខងារ ផ្ទុក/រក្សាទុកលក្ខខណ្ឌ ----------- */
+
+        function saveConditions() {
+            const conditions = {
+                name: document.getElementById('input-name').value.trim(),
+                dailyUsd: document.getElementById('input-daily-usd').value.trim(),
+                monthlyUsd: document.getElementById('input-monthly-usd').value.trim(),
+                dailyDangs: document.getElementById('input-daily-dangs').value.trim(),
+                cutUsd: document.getElementById('input-cut-usd').value.trim(),
+                cutUsdAlt: document.getElementById('input-cut-usd-alt').value.trim(),
+                marketCount: document.getElementById('input-market-count').value.trim()
+            };
+            localStorage.setItem('userConditions', JSON.stringify(conditions));
+        }
+
+        function loadConditions() {
+            const saved = localStorage.getItem('userConditions');
+            if (saved) {
+                try {
+                    const conditions = JSON.parse(saved);
+                    document.getElementById('input-name').value = conditions.name || '';
+                    document.getElementById('input-daily-usd').value = conditions.dailyUsd || '10';
+                    document.getElementById('input-monthly-usd').value = conditions.monthlyUsd || '300';
+                    document.getElementById('input-daily-dangs').value = conditions.dailyDangs || '3';
+                    document.getElementById('input-cut-usd').value = conditions.cutUsd || '3';
+                    document.getElementById('input-cut-usd-alt').value = conditions.cutUsdAlt || '4';
+                    document.getElementById('input-market-count').value = conditions.marketCount || '9';
+                    
+                    // បើឈ្មោះមាន គឺបានចូលប្រើម្តងរួចហើយ
+                    if (conditions.name) {
+                        hasEntered = true;
+                    }
+                } catch (e) {
+                    console.error("Error parsing user conditions from localStorage:", e);
+                }
+            }
+        }
+
+        /* ----------- មុខងារ 1: គ្រប់គ្រងការចូល (Condition Check) ----------- */
+
+        function checkConditions() {
+            const nameInput = document.getElementById('input-name').value.trim();
+            const marketCountInput = document.getElementById('input-market-count').value.trim();
+            
+            if (nameInput === "" || isNaN(marketCountInput) || marketCountInput === "") {
+                errorMessage.textContent = "សូមបញ្ចូលឈ្មោះ និងចំនួន X ត្រូវតែជាលេខ!";
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+                hasEntered = true;
+                saveConditions(); // រក្សាទុកលក្ខខណ្ឌពេលចុចចូល
+                showMonths();
+            }
+        }
+        
+        window.onload = function() {
+            loadConditions(); // ផ្ទុកលក្ខខណ្ឌពេលទំព័រត្រូវបានផ្ទុក
+            
+            monthView.style.display = 'none';
+            dayView.style.display = 'none';
+            selectionView.style.display = 'none';
+            conditionView.style.display = 'flex'; 
+            
+            if (hasEntered) {
+                conditionTitle.textContent = "គម្រោង ប្រចាំខែ របស់អ្នក:";
+                enterButton.textContent = "រួចរាល់";
+            } else {
+                 conditionTitle.textContent = "សូមបំពេញលក្ខខណ្ឌមុនចូលប្រើប្រាស់";
+                 enterButton.textContent = "ចូល";
+            }
+        };
+
+        /* ----------- មុខងារ 2: គ្រប់គ្រងការផ្លាស់ប្តូរទិដ្ឋភាព ----------- */
+
+        function showConditions() {
+            monthView.style.display = 'none';
+            dayView.style.display = 'none';
+            selectionView.style.display = 'none';
+            conditionView.style.display = 'flex';
+            
+            if (hasEntered) {
+                conditionTitle.textContent = "គម្រោង ប្រចាំខែ របស់អ្នក:";
+                enterButton.textContent = "រួចរាល់";
+            } else {
+                 conditionTitle.textContent = "សូមបំពេញលក្ខខណ្ឌមុនចូលប្រើប្រាស់";
+                 enterButton.textContent = "ចូល";
+            }
+        }
+        
+        function showMonths() {
+            conditionView.style.display = 'none';
+            dayView.style.display = 'none';
+            selectionView.style.display = 'none';
+            monthView.style.display = 'flex';
+        }
+        
+        function showDayView() {
+            conditionView.style.display = 'none';
+            monthView.style.display = 'none';
+            selectionView.style.display = 'none';
+            dayView.style.display = 'flex';
+        }
+
+
+        /* ----------- មុខងារ 3: LocalStorage (Status Save/Load) ----------- */
+
+        function saveStatus(dateKey, status) {
+            localStorage.setItem(dateKey, status);
+        }
+
+        function loadStatus(dateKey) {
+            return localStorage.getItem(dateKey);
+        }
+
+
+        /* ----------- មុខងារ 4: បង្ហាញថ្ងៃប្រចាំខែ ----------- */
+
+        function showDays(numDays, monthName, monthIndex) {
+            currentNumDays = numDays;
+            currentMonthName = monthName;
+            currentMonthIndex = monthIndex;
+
+            showDayView(); 
+
+            dayTitle.textContent = `ថ្ងៃប្រចាំខែ${monthName} ឆ្នាំ ${CURRENT_YEAR} (${numDays} ថ្ងៃ)`;
+            dayGrid.innerHTML = ''; 
+
+            for (let i = 1; i <= numDays; i++) {
+                const dayButton = document.createElement('button');
+                dayButton.classList.add('day-button');
+                dayButton.textContent = i;
+                
+                const dateKey = `day-${CURRENT_YEAR}-${monthIndex + 1}-${i}`;
+                let isPast = false;
+                let isToday = false;
+                
+                if (IS_CURRENT_YEAR) {
+                    if (monthIndex === CURRENT_MONTH_INDEX && i === CURRENT_DAY) {
+                        isToday = true;
+                    } else if (monthIndex < CURRENT_MONTH_INDEX || 
+                               (monthIndex === CURRENT_MONTH_INDEX && i < CURRENT_DAY)) {
+                        isPast = true;
+                    }
+                }
+                
+                const savedStatus = loadStatus(dateKey);
+                if (savedStatus) {
+                    dayButton.classList.add(`status-${savedStatus}`);
+                }
+
+                if (isToday && !isPast) { 
+                    dayButton.classList.add('today'); 
+                    if (savedStatus) {
+                        dayButton.onclick = function() {}; // មិនធ្វើអ្វីពេលចុចរួចហើយ
+                        dayButton.classList.add('disabled-button'); 
+                    } else {
+                        dayButton.onclick = function() {
+                            showSelectionView(i, monthName, dateKey);
+                        };
+                    }
+                } else if (isPast) {
+                    dayButton.classList.add('past-day');
+                    
+                    // បើមាន status គឺ disable មិនអោយចុចលើថ្ងៃអតីតកាលដែលចុចរួចម្តងទៀត
+                    if (savedStatus) {
+                        dayButton.classList.add('disabled-button'); 
+                    }
+                    
+                    dayButton.onclick = function() {}; // មិនធ្វើអ្វីសម្រាប់ថ្ងៃអតីតកាល
+                } else {
+                     dayButton.onclick = function() {}; // មិនធ្វើអ្វីសម្រាប់ថ្ងៃអនាគត
+                }
+                
+                dayGrid.appendChild(dayButton);
+            }
+        }
+
+        /* ----------- មុខងារ 5: ផ្ទាំងជ្រើសរើសពណ៌ ----------- */
+
+        let selectedDateKey = ''; 
+        function showSelectionView(day, monthName, dateKey) {
+            dayView.style.display = 'none';
+            selectionView.style.display = 'flex';
+            
+            selectionTitle.textContent = "ចំណាំ:";
+
+            selectedDateKey = dateKey; 
+
+            const savedStatus = loadStatus(dateKey);
+            if (savedStatus) {
+                // បិទប៊ូតុងទាំងពីរ
+                greenButton.classList.add('disabled-button');
+                redButton.classList.add('disabled-button');
+                greenButton.setAttribute('disabled', 'true');
+                redButton.setAttribute('disabled', 'true');
+            } else {
+                // បើកប៊ូតុង
+                greenButton.classList.remove('disabled-button');
+                redButton.classList.remove('disabled-button');
+                greenButton.removeAttribute('disabled');
+                redButton.removeAttribute('disabled');
+            }
+        }
+
+        function selectStatus(status) {
+            if (selectedDateKey) {
+                // កំណត់ស្ថានភាព និងបិទប៊ូតុងភ្លាមៗ
+                saveStatus(selectedDateKey, status); 
+
+                // បិទប៊ូតុងទាំងពីរ
+                greenButton.classList.add('disabled-button');
+                redButton.classList.add('disabled-button');
+                greenButton.setAttribute('disabled', 'true');
+                redButton.setAttribute('disabled', 'true');
+
+                // ត្រលប់ទៅផ្ទាំងថ្ងៃវិញ
+                showDays(currentNumDays, currentMonthName, currentMonthIndex);
+            }
+        }
+    </script>
+</body>
+</html>
